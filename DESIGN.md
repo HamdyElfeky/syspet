@@ -11,7 +11,7 @@
 
 | | |
 |---|---|
-| **Name** | **Nilo** (registered with our TA in Stage 1 on `__/__/____`) |
+| **Name** | **Nilo** (registered in Stage 1 on `28/11/2026`) |
 | **What** | A small, round, deep-navy penguin with big teal anime eyes, pink cheeks, one curly feather on top, and a red scarf with yellow stripes that he never takes off |
 | **Why it is ours** | Our own design. It is not Tux (Linux's penguin), not Pingu and not any other cartoon penguin: different colours, different body shape, the scarf, the feather curl and the anime eyes |
 | **Where** | `web/index.html` (animated SVG), `faces/*.txt` (ASCII faces) |
