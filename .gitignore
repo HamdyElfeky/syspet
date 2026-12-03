@@ -1,0 +1,12 @@
+# runtime data is created on each machine by the scripts - never commit it
+data/*
+!data/.gitkeep
+
+# stress-test leftovers
+*.tmp
+big.tmp
+
+# editors / OS
+.vscode/
+*.swp
+.DS_Store

@@ -1,0 +1,3 @@
+# keep Linux line endings even if someone edits on Windows
+* text=auto eol=lf
+*.png binary
