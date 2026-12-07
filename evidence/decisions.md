@@ -1,0 +1,65 @@
+# Decision log
+
+> For each main component: the options we considered, our choice, and **why, in our own words**.
+> Each owner writes their section (different sections = no merge conflicts).
+> The first rows are filled with the decisions already visible in the code; rewrite them in your
+> own words and add the ones you made yourself (with the date).
+
+---
+
+## Team-wide (written together in Stage 1)
+
+| Date | Decision | Options | Choice | Why |
+|---|---|---|---|---|
+| | How to run without Docker | systemd user units · tmux · one bash launcher | `start.sh` with `setsid` + PID files | one command like `docker compose up`, Ctrl+C stops everything, nothing to install |
+| | Creature | cat · robot · camel · penguin | Nilo the penguin | `__` (your reason) |
+| | Extra metric for the VM | zombies · open files · process count · USB devices | open file handles | `__` (your reason, with the numbers from your diary) |
+| | Who decides the mood | one big script · each part writes its own verdict | each part writes a verdict (`latest.json`, `guard.json`, `prediction.json`), the page picks by priority | matches the 4 parts of the sheet, each member can test their part alone |
+
+---
+
+## The senses - Member 1 (Amr)
+
+| Date | Decision | Options | Choice | Why |
+|---|---|---|---|---|
+| | Log format | CSV · pipe · JSON Lines | CSV with header | |
+| | CPU % source | `top -bn1` · `/proc/stat` | `/proc/stat` difference | |
+| | "Used" memory | `MemFree` · `MemAvailable` | `MemAvailable` | |
+| | When to write an alert | every sample above the line · only when crossing | only when crossing (edge-triggered) | |
+| | Log interval | 1 s · 5 s · 10 s | 5 s | |
+
+---
+
+## The face & skeleton - Member 2 (Hamdy)
+
+| Date | Decision | Options | Choice | Why |
+|---|---|---|---|---|
+| | How the page gets data | a backend API · reading the files directly | static files from `python3 -m http.server` | |
+| | Pet drawing | images · canvas · inline SVG + CSS | inline SVG + CSS keyframes | |
+| | Sleeping rule | CPU only · CPU + network · time of day | CPU + network for 3 min, and night hours | |
+| | Report | bash-generated HTML · page built in JS | page built in JS from the CSV, printable | |
+| | Web server bind | 0.0.0.0 · 127.0.0.1 | 127.0.0.1 | |
+
+---
+
+## The brain - Member 3 (Abdelrahman)
+
+| Date | Decision | Options | Choice | Why |
+|---|---|---|---|---|
+| | Language | bash + awk · JavaScript | bash + awk | |
+| | Prediction method | moving average · linear trend · both | trend if R² >= 0.6, else moving average | |
+| | Window / horizon | | 10 min window, 30 min horizon | |
+| | Baseline | whole history · last 24 h | last 24 h | |
+
+---
+
+## The guard dog - Member 4 (Mahmoud)
+
+| Date | Decision | Options | Choice | Why |
+|---|---|---|---|---|
+| | Failed-login source | `/var/log/auth.log` · `journalctl` | journalctl (auth.log as fallback) | Kali has no rsyslog by default |
+| | Not counting a failure twice | `--since` time · cursor | `--cursor-file` | |
+| | Ports to watch | TCP · TCP + UDP | TCP (UDP switchable) | |
+| | Which processes are "known" | none · a whitelist | whitelist in `KNOWN_PROCS` | |
+| | Files to hash | `/etc/shadow` (needs root) · user-readable files | user-readable files | non-root |
+| | Running as root | allowed · refused | refused | least privilege |
