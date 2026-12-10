@@ -1,0 +1,18 @@
+# SysPet mood face: HAPPY  (default - everything below the warning lines)
+# Drawn by Member 2 (face branch). Edit freely: the web page and the
+# collector read this file. FACE = one-line face, SAYS = one sentence each,
+# everything under ---ART--- is the big ASCII drawing.
+AUTHOR=Hamdy
+FACE=(^v^)
+SAYS=I feel great! Nothing is burning and my scarf is perfectly fluffy.
+SAYS=CPU chilled, disk roomy, no strangers at the door. Best iceberg ever!
+SAYS=Want to slide down the process tree with me? Wheee~
+SAYS=I counted every packet twice. None missing!
+---ART---
+      .---.      *
+     / ^ ^ \  *
+    |   v   |
+   /| \___/ |\
+  (_|=======|_)
+     \_____/
+     _/   \_

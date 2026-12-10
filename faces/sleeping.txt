@@ -1,0 +1,16 @@
+# SysPet mood face: SLEEPING  (low activity for several minutes, or night time)
+# Drawn by Member 2 (face branch).
+AUTHOR=Hamdy
+FACE=(-v-) zZ
+SAYS=Zzz... dreaming of an infinite disk full of sardines...
+SAYS=Mmm... five more minutes... the CPU is so quiet...
+SAYS=Zzz... wake me up if the guard dog barks...
+SAYS=*snore* ... *tiny snot bubble* ... zZz
+---ART---
+      .---.   z Z
+     / - - \      Z
+    |   v  o|
+   /|   .   |\
+  (_|=======|_)
+     \_____/
+     _/   \_
