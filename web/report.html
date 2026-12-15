@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- =========================================================================
+     SysPet - LAST-HOUR REPORT   web/report.html                owner: Member 2
+     Built in the browser from data/history.csv + data/alerts.log.
+     "Print / save as PDF" gives a static copy for the evidence pack.
+     ========================================================================= -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SysPet - last-hour report</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/report.css?v=7">
+</head>
+<body class="report">
+
+<header class="r-head">
+  <div>
+    <div class="r-kicker">SysPet · Nilo's health report</div>
+    <h1>The last 60 minutes</h1>
+    <div class="muted" id="rMeta">loading…</div>
+  </div>
+  <div class="r-actions no-print">
+    <label class="muted">window
+      <select id="rWindow">
+        <option value="15">15 min</option><option value="30">30 min</option>
+        <option value="60" selected>60 min</option><option value="180">3 h</option>
+      </select>
+    </label>
+    <button class="btn" id="rRefresh">↻ Refresh</button>
+    <button class="btn primary" onclick="window.print()">🖨 Print / save as PDF</button>
+    <a class="btn" href="index.html">← Dashboard</a>
+  </div>
+</header>
+
+<main class="r-main">
+  <section class="r-cards" id="rCards"></section>
+
+  <section class="card">
+    <h2>Mood timeline <small class="muted">one block per sample (senses + guard dog)</small></h2>
+    <div class="timeline" id="rTimeline"></div>
+    <div class="timeline-legend" id="rTimelineLegend"></div>
+  </section>
+
+  <section class="card">
+    <h2>CPU, free RAM and free disk (%) <small class="muted">dashed = our mood lines</small></h2>
+    <canvas id="chartPct" width="1100" height="300"></canvas>
+  </section>
+
+  <section class="card two">
+    <div>
+      <h2 id="extraTitle">Extra metric</h2>
+      <canvas id="chartExtra" width="540" height="220"></canvas>
+    </div>
+    <div>
+      <h2>Network (KB/s)</h2>
+      <canvas id="chartNet" width="540" height="220"></canvas>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Every 5 minutes</h2>
+    <div class="table-wrap"><table class="r-table" id="rTable"></table></div>
+  </section>
+
+  <section class="card two">
+    <div>
+      <h2>Alerts in this window</h2>
+      <div class="table-wrap"><table class="r-table" id="rAlerts"></table></div>
+    </div>
+    <div>
+      <h2>🧠 Brain says</h2>
+      <p id="rBrain" class="muted">No prediction.</p>
+      <h2>🏅 Pet memory &amp; achievements</h2>
+      <ul id="rMemory" class="memory"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Generated <span id="rGenerated"></span> · SysPet Operating Systems Project 12</footer>
+
+<script src="js/config.js?v=7"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/report.js?v=7"></script>
+</body>
+</html>
