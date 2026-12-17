@@ -170,7 +170,7 @@ list_ports() {          # prints "proto address process" - process only if it is
 check_ports() {
   local now_file="$STATE/ports.now" base="$STATE/ports.baseline" alerted="$STATE/ports.alerted"
   list_ports > "$now_file"
-  if [ ! -s "$base" ]; then
+  if [ ! -f "$base" ]; then
     cut -d' ' -f1,2 "$now_file" | sort -u > "$base"
     set_check ports ok "baseline saved: $(wc -l < "$base") listening port(s)"
     return
@@ -233,7 +233,7 @@ make_file_baseline() {
 
 check_files() {
   local base="$STATE/files.sha256"
-  if [ ! -s "$base" ]; then
+  if [ ! -f "$base" ]; then
     make_file_baseline
     set_check files ok "baseline saved: $(wc -l < "$base" 2>/dev/null || echo 0) file(s)"
     return
