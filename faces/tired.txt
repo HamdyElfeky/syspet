@@ -1,0 +1,16 @@
+# SysPet mood face: TIRED  (CPU usage or load average above our line)
+# Drawn by Member 1 (senses branch).
+AUTHOR=Amr
+FACE=(=v=);
+SAYS=Huff... puff... the CPU is making me run laps around the iceberg.
+SAYS=So many cycles... my little flippers are sweating.
+SAYS=Who started all these processes? I need a nap and a cold fish.
+SAYS=Load average this high? I am waddling as fast as I can!
+---ART---
+      .---.    ;
+     / = = \  ;
+    |   v   |
+   /|   o   |\   huff..
+  (_|=======|_)  puff..
+     \_____/
+     _/   \_

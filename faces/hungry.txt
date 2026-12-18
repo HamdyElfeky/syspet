@@ -1,0 +1,16 @@
+# SysPet mood face: HUNGRY  (free disk space or free RAM below our line)
+# Drawn by Member 1 (senses branch).
+AUTHOR=Amr
+FACE=(o v o)~
+SAYS=My bowl is empty... not a single free block left for a fish.
+SAYS=Grrrumble. That was my tummy, not the hard drive. Okay, maybe both.
+SAYS=Who ate all the free space? Please delete something tasty.
+SAYS=I can smell a big.tmp somewhere and it is NOT food.
+---ART---
+      .---.
+     / o o \
+    |   v   |~
+   /|   ~   |\
+  (_|=======|_)    \____/
+     \_____/       empty
+     _/   \_
