@@ -10,3 +10,5 @@ big.tmp
 .vscode/
 *.swp
 .DS_Store
+
+desktop.ini
