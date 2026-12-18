@@ -1,0 +1,16 @@
+# SysPet mood face: SCARED  (any security event from the guard dog)
+# Drawn by Member 4 (guard-dog branch).
+AUTHOR=Mahmoud
+FACE=\(O v O)/!!
+SAYS=EEK! Someone is knocking on the wrong door!
+SAYS=A stranger is listening on a port I have never seen. Hide the fish!
+SAYS=Wrong password! That was not you... was it?
+SAYS=Who touched my files?! My feathers are standing up!
+---ART---
+      .---.     !!
+  \  / O O \  /
+   \|   v   |/
+    |   o   |
+    |=======|
+     \_____/
+     _/   \_
