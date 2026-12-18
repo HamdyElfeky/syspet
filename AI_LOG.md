@@ -23,7 +23,13 @@ so every member must be able to explain every line they commit.
 
 | # | Date | Tool | What I asked | What I kept | What I changed / learned |
 |---|---|---|---|---|---|
-| M2-1 | | | | | |
+| M2-1 | 2026-12-18 | Gemini (Google) | Draft PR #5 title, description, and reviewer WhatsApp note for merging `face` into `main` | Kept the structured PR description and test-command summary | Checked that only commands I actually ran were listed, and flagged that `feverish.txt` and `worried.txt` were still missing in `faces/` |
+| M2-2 | 2026-12-18 | Gemini (Google) | Steps to run `./start.sh` from `main` on Kali and record baseline machine specs | Kept the `hostnamectl` rename steps and baseline logging command | Renamed hostname from `kali` to `kali-hamdy` after the first baseline screenshot and saw `/` was already 64% full (`9.5G` free) |
+| M2-3 | 2026-12-18 | Gemini (Google) | How to run CPU stress (`stress.sh cpu 120`), idle `Sleeping` recovery, open-vs-closed dashboard overhead checks, and `awk` epoch slices | Kept the `awk` filtering commands and `ps` overhead checks | Executed every test on my own VM; noticed sampling stretched from `5s` to `6–10s` under load, and excluded 3 Firefox teardown rows to get `0.96%` closed vs `11.29%` open avg CPU |
+| M2-4 | 2026-12-18 | Gemini (Google) | Help structuring `evidence/stress-diary/member2-hamdy.md` from my terminal logs, `alerts.log`, and `brain.log` | Kept the Markdown tables and linear-regression observations on `brain.log` | Fixed broken nested code fences before saving, verified all numbers against terminal outputs, and pushed `member2-hamdy.md` + screenshots (commit `167b166`) |
+| M2-5 | 2026-12-18 | Gemini (Google) | Why Nilo turned `Scared` showing `"Wrong password!"` and alerting `x-www-browser` at `94.1%` CPU while the CPU tile showed `1.2%` | Kept the diagnostic commands (`tail data/alerts.log`, `cat data/guard.json`, `grep`, `sed -n '40,55p' guard/guard.sh`) | Ran the commands myself and traced both causes: `x-www-browser` is missing from `KNOWN_PROCS` (`guard/guard.sh:46`) and `faces/scared.txt:7` hardcodes `"Wrong password!"`; left code untouched post-merge and documented it |
+| M2-6 | 2026-12-19 | Gemini (Google) | How to troubleshoot Amr's VirtualBox error (`Could not resolve host: github.com` and missing `collector/collector.sh`) | Kept the VirtualBox NAT/DNS checks and `git switch main` + `git pull` steps | Shared the fix with Amr so he pulls the missing commits before starting `./start.sh` |
+| M2-7 | 2026-12-19 | Gemini (Google) | Help drafting my entries for `evidence/bug-stories.md`, `evidence/decisions.md`, and `AI_LOG.md` from our real logs | Kept the concise summaries and threshold justification | Verified every path, metric, and date against my own repo and terminal output; left other members' sections unchanged |
 
 ## Member 3 (Abdelrahman) - brain
 

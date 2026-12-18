@@ -34,13 +34,14 @@
 
 | Date | Decision | Options | Choice | Why |
 |---|---|---|---|---|
-| | How the page gets data | a backend API · reading the files directly | static files from `python3 -m http.server` | |
-| | Pet drawing | images · canvas · inline SVG + CSS | inline SVG + CSS keyframes | |
-| | Sleeping rule | CPU only · CPU + network · time of day | CPU + network for 3 min, and night hours | |
-| | Report | bash-generated HTML · page built in JS | page built in JS from the CSV, printable | |
-| | Web server bind | 0.0.0.0 · 127.0.0.1 | 127.0.0.1 | |
-
----
+| 2026-12-02 | How the page gets data | a backend API · reading the files directly | static files from `python3 -m http.server` | Zero extra frameworks or dependencies: `collector`, `brain`, and `guard` already write JSON/CSV into `data/`, and the browser polls them with `fetch(..., { cache: "no-store" })` to avoid stale cached readings. Measured at ~`0.1%` CPU in `ps` (`0.96%` total VM CPU with the browser closed). |
+| 2026-12-02 | Pet drawing | images · canvas · inline SVG + CSS | inline SVG + CSS keyframes | Stays sharp at any window size, loads with no external assets, and lets CSS mood classes (`.mood-scared`, `.mood-tired`, etc.) animate eyes, flippers, sweat drops, and the round `O` beak using `data-moods`. |
+| 2026-12-02 | Sleeping rule | CPU only · CPU + network · time of day | CPU + network for 3 min, and night hours | Prevents Nilo from falling asleep during brief quiet gaps or active downloads while matching real night-time idle periods; keeping this logic in `web/js/mood.js` keeps `collector` focused on raw metrics. |
+| 2026-12-02 | Report | bash-generated HTML · page built in JS | page built in JS from the CSV, printable | Reuses `data/history.csv` on demand with no duplicate HTML files or cron jobs, always reflects the latest last-hour charts, mood timeline, and alerts, and prints cleanly from the browser. |
+| 2026-12-02 | Web server bind | 0.0.0.0 · 127.0.0.1 | 127.0.0.1 | Restricts the dashboard and `data/` files to the local Kali VM only instead of exposing system metrics and logs to the entire LAN via `0.0.0.0`. |
+| 2026-12-18 | CPU Tired threshold | keep 70% · raise to 80% · raise to 90% | Recommend `80%` (pending team edit in `collector/thresholds.conf`; keep LOAD at `6.00`) | On `hamdy@kali-hamdy` (4 vCPUs), steady idle averaged `0.96%` CPU closed / `11.29%` with Firefox open, while `stress.sh cpu 120` averaged `96.24%` (excluding the initial `12.5%` tick) and hit `load1 = 9.05`. `70%` and `6.00` both triggered cleanly, while `80%` adds headroom against brief VM/browser startup spikes (pre-stress 365 rows averaged `19.17%` with spikes). |
+| 2026-12-18 | Empty `ports.baseline` guard check | `! -s` · `! -f` | `! -f` on lines `173` & `236` (kept `! -s` on line `128` for `journalctl` cursor) | An empty 0-byte `ports.baseline` caused `! -s` to treat the first opened port as baseline instead of raising an `ALERT`; `! -f` initializes the baseline only when the file does not exist. |
+| 2026-12-18 | Post-merge `x-www-browser` & `scared.txt` findings | patch `main` immediately · document in bug stories | Document post-merge without touching `main` | Both issues are low-risk (false-positive `PROC` alert on Firefox launch and hardcoded `SAYS=` text in `faces/scared.txt`); documenting them keeps `main` stable before submission. |
 
 ## The brain - Member 3 (Abdelrahman)
 
