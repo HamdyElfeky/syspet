@@ -15,9 +15,13 @@ so every member must be able to explain every line they commit.
 
 ## Member 1 (Amr) - senses
 
-| # | Date | Tool | What I asked | What I kept | What I changed / learned |
-|---|---|---|---|---|---|
-| M1-1 | | | | | |
+### Member 1 (Amr)
+| Date | What I asked AI | What I kept | What I changed / fixed myself |
+| :--- | :--- | :--- | :--- |
+| 2026-12-18 | How to show the hidden VirtualBox menu bar (`Devices -> USB`) and set up a Shared Folder to copy `syspet` from Windows to Kali. | Used `Right Ctrl + Home` / `Right Ctrl + F`, added the `syspet` shared folder in VirtualBox Manager Settings, and mounted it at `/mnt/syspet` with `mount -t vboxsf`. | Verified paths against my Windows folder (`C:\Users\Amr Mohamed\syspet`) and confirmed `start.sh` and scripts were executable with `chmod +x`. |
+| 2026-12-18 | Why `./collector/stress.sh` returned `no such file or directory` and why the VM froze during `./collector/stress.sh cpu 120`. | Ran from `~/syspet` instead of `~`, stopped the hanging run with `Ctrl+C`, ran `./collector/stress.sh clean`, and executed tests one at a time. | Tested shorter durations (`cpu 45`) and checked VM processor count (`14` vCPUs) in VirtualBox Manager. |
+| 2026-12-18 | Why `awk` returned only the CSV header after the `cpu 45` run. | Used `tail -n 5 data/history.csv` to check the latest timestamp and discovered `collector.sh` had stopped 15 seconds earlier. | Restarted `./start.sh` in terminal 1, kept it open, and re-ran `disk 60`, `mem 60`, and `fds 90` in terminal 2. |
+| 2026-12-18 | Formatting CSV snippets from `awk` for `member1-amr.md` and checking why `git commit` said `nothing to commit`. | Used the generated Markdown/CSV blocks for `disk` (`HUNGRY`, 92.0%) and `mem` (`HUNGRY`, 93.2%) and ran `ls evidence\stress-diary\screenshots` + `git log -n 3 --stat`. | Saved missing screenshots and updated local docs on Windows before committing and pushing to `origin/senses`. |
 
 ## Member 2 (Hamdy) - face & skeleton
 
