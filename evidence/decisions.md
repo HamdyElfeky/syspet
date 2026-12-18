@@ -20,7 +20,8 @@
 
 ## The senses - Member 1 (Amr)
 
-### Member 1 - Amr
+### Member 1 - Amr - **Thresholds decision (`collector/thresholds.conf`):** Kept the current default thresholds unchanged. Based on the Kali Linux `data/history.csv` runs, idle usage stayed well below the limits (`CPU` ~0.4%–3.5%, `MEM` ~17%–18%, `DISK` ~36.8%, `open_fds` ~7,469 — all `OK`). Under stress, each mood triggered cleanly at the expected point: `DISK` hit `92.0%` used (`8.0%` free → `HUNGRY`), `MEM` transitioned from `OK` at `82.3%` to `HUNGRY` at `93.1%–93.2%` (`6.8%–6.9%` available), and `FDS` crossed the `25,000` fever line during `fds 90`.
+
 - **Decision:** Run the `syspet` stress experiments **one at a time** in a dedicated second terminal, starting with the lighter tests (`disk 60`, `mem 60`, `fds 90`) and using a **VirtualBox Shared Folder** (`/mnt/syspet` mounted via `vboxsf`) to sync the updated `main` branch into Kali instead of relying on VM internet access.
 - **Why:**
   - The Kali VM had a Bridged Wi-Fi network adapter issue (`Realtek RTL8852BE WiFi 6`) that prevented reliable DHCP/internet connectivity for pulling updates directly inside Kali. Using `git pull` on Windows and copying the files via a VirtualBox Shared Folder kept the project unblocked without changing the VM networking stack mid-session.
