@@ -63,3 +63,12 @@
 | | Which processes are "known" | none · a whitelist | whitelist in `KNOWN_PROCS` | |
 | | Files to hash | `/etc/shadow` (needs root) · user-readable files | user-readable files | non-root |
 | | Running as root | allowed · refused | refused | least privilege |
+
+
+### Step 18 — False Alarm Investigation
+
+- Tested SysPet on my Kali Linux machine during normal usage.
+- Observed three CPU alerts involving the `head` process.
+- Investigated the reported PIDs; all three processes had already terminated.
+- No changes were made to `KNOWN_PROCS` because the false alarm was not conclusively verified.
+- Further investigation may be required.
