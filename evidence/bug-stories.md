@@ -18,17 +18,16 @@
 
 **The error (screenshot):** `screenshots/bug1.png`
 
-```
-paste the exact error / wrong output here
-```
+### Story 1 - Member 1 (Amr)
+- **What broke:** When running the CPU stress experiment (`./collector/stress.sh cpu 120`) inside the Kali Linux VirtualBox VM, the entire VM froze, the laptop fans spiked loudly, and `awk` returned only the CSV header with zero data rows (`timestamp,epoch,...`) after interrupting the run.
+- **Why it happened:** Two separate issues happened at the same time:
+  1. The Kali VM was allocated **14 vCPUs** (`14 Processors` in VirtualBox settings), so `stress.sh cpu` spawned `14 x 'yes > /dev/null'`, saturating all host CPU cores and starving Windows and the browser.
+  2. `collector.sh` (started by `./start.sh`) had stopped about 15 seconds before the interrupted CPU run (`last row 22:13:58` vs. `CPU start 22:14:13`), so nothing was being written to `data/history.csv` during that window.
+- **How I fixed it:**
+  1. Interrupted the stuck run (`Ctrl+C`), cleaned up leftover processes with `./collector/stress.sh clean`, and confirmed `collector.sh` was actually running via `./start.sh` in the first terminal before running the stress tests in the second terminal.
+  2. Verified live logging with `tail -n 5 data/history.csv` before starting `disk 60`, `mem 60`, and `fds 90`, which all recorded cleanly (`HUNGRY` at 92.0% disk / 93.2% memory, and `FEVERISH` above 25,000 open FDs).
+  3. Recommended lowering VirtualBox CPU allocation from 14 to 2–4 vCPUs and using shorter durations (`cpu 30`–`45`) so the host stays responsive during CPU stress tests.
 
-**What we thought it was:**
-
-**What it really was:**
-
-**The fix (commit `<hash>`):**
-
-**What we learned:**
 
 ---
 
@@ -87,16 +86,26 @@ From data/guard.json (at 2026-12-18 20:08:59):
 
 ## Story 4 - Member 4 (Mahmoud)
 
-**The error (screenshot):**
+**The error (screenshot):** 
 
-```
-
+```text
+su: Authentication failure
+SysPet guard dog: LOGIN
+2 failed login attempt(s): FAILED SU (to root)
 ```
 
 **What we thought it was:**
 
+At first, I thought the failed login might indicate a problem with the guard or the Linux authentication system.
+
 **What it really was:**
+
+The `su root` command failed because the root password was incorrect. This was an expected security event, and the SysPet guard successfully detected it and displayed a LOGIN alert on the dashboard.
 
 **The fix (commit `<hash>`):**
 
+No code fix was required. I continued running the experiments using my normal user account and verified that the guard detected the failed login correctly.
+
 **What we learned:**
+
+I learned that a security monitoring system should detect and report suspicious authentication attempts, even when they do not result in successful access. I also learned how to verify guard alerts through the terminal logs and the dashboard.
