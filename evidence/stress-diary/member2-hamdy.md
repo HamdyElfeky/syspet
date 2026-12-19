@@ -11,7 +11,7 @@
 | RAM (`free -m`, total) | `3918` MB (`1301` used, `2024` free, `2617` available; Swap `1588` MB, `0` used) |
 | Disk (`df -h /`, size / free) | `28G` total / `9.5G` avail (`17G` used, `64%`) on `/dev/sda1` |
 | Idle open files (`cat /proc/sys/fs/file-nr`) | `7277 0 9223372036854775807` (dashboard open; `5737–5741` in `history.csv` when Firefox closed) |
-| Date of the experiments | `2026-12-18` |
+| Date of the experiments | `2026-12-18` (CPU, idle, dashboard) and `2026-12-19` (disk, memory) |
 
 ## Baseline (before stress, dashboard open)
 
@@ -90,7 +90,113 @@ awk -F, -v a=1797615561 -v b=1797616340 'NR>1 && $2<1797615561 {n++; c+=$3; if(n
   - `1–2` transient zombie processes appeared right after startup (`19:39:29`–`19:39:47`) before clearing back to `0`.
   - Both the CPU alert (`70%` line) and the LOAD alert (`6.00` line, firing at `6.14`) triggered properly; the one `47.3%` dip triggered an `INFO` recovery line and immediately returned to `WARN` 9s later.
 
-## Experiment 2 - Idle recovery (`Sleeping`) *(Member 2 assigned; Disk not assigned to Member 2)*
+## Experiment 2 - Disk (`Hungry`)
+
+- **Commands:**
+
+  ```bash
+  cd ~/syspet; whoami; hostname; ./collector/stress.sh disk 120
+  ```
+
+- **Start:** `2026-12-19 22:31:51` (epoch `1797712311`)  **Stop:** `22:33:51` (epoch `1797712431`)
+- **What Nilo did:** Collector moved from `OK` (`22:31:49`, `36.2%` free) to **`HUNGRY`** in the first sample after the start (`22:31:54`, `8.0%` free). All **24** samples during the run were `HUNGRY`, then `OK` again at `22:33:55`, 4s after the stop. Alerts written to `data/alerts.log`:
+
+  ```text
+  2026-12-19 22:31:54|1797712314|WARN|senses|DISK|Only 8.0% disk free (hungry line 10%)
+  2026-12-19 22:33:55|1797712435|INFO|senses|DISK|Disk free back to 36.2%
+  ```
+
+- **Screenshot:** `screenshots/m2-disk-1.png` (username + hostname visible)
+- **Matching history lines** (plus one row before the start and one after the stop):
+
+  ```csv
+  timestamp,epoch,cpu_pct,load1,mem_pct,mem_avail_pct,disk_used_pct,disk_free_pct,net_rx_kbs,net_tx_kbs,procs,zombies,open_fds,extra,status
+  2026-12-19 22:31:49,1797712309,9.4,0.52,33.3,66.7,63.8,36.2,0.0,0.0,227,0,7411,7411,OK
+  2026-12-19 22:31:54,1797712314,10.0,0.48,33.3,66.7,92.0,8.0,0.0,0.0,229,0,7424,7424,HUNGRY
+  2026-12-19 22:31:59,1797712319,13.6,0.52,33.4,66.6,92.0,8.0,0.2,0.2,229,0,7421,7421,HUNGRY
+  2026-12-19 22:32:04,1797712324,9.7,0.48,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7421,7421,HUNGRY
+  2026-12-19 22:32:09,1797712329,11.6,0.44,33.5,66.5,92.0,8.0,0.0,0.0,229,0,7421,7421,HUNGRY
+  2026-12-19 22:32:14,1797712334,12.9,0.41,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7421,7421,HUNGRY
+  2026-12-19 22:32:19,1797712339,13.0,0.37,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7421,7421,HUNGRY
+  2026-12-19 22:32:24,1797712344,12.5,0.42,33.4,66.6,92.0,8.0,0.1,0.1,229,0,7416,7416,HUNGRY
+  2026-12-19 22:32:29,1797712349,13.7,0.39,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7416,7416,HUNGRY
+  2026-12-19 22:32:34,1797712354,13.5,0.36,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7416,7416,HUNGRY
+  2026-12-19 22:32:39,1797712359,12.5,0.33,33.3,66.7,92.0,8.0,0.0,0.0,229,0,7416,7416,HUNGRY
+  2026-12-19 22:32:44,1797712364,14.4,0.30,33.3,66.7,92.0,8.0,0.0,0.0,229,0,7416,7416,HUNGRY
+  2026-12-19 22:32:49,1797712369,13.3,0.36,33.3,66.7,92.0,8.0,0.0,0.0,229,0,7416,7416,HUNGRY
+  2026-12-19 22:32:54,1797712374,13.0,0.33,33.4,66.6,92.0,8.0,0.3,0.3,229,0,7411,7411,HUNGRY
+  2026-12-19 22:32:59,1797712379,13.2,0.38,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7410,7410,HUNGRY
+  2026-12-19 22:33:05,1797712385,13.3,0.35,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7410,7410,HUNGRY
+  2026-12-19 22:33:10,1797712390,10.4,0.32,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7410,7410,HUNGRY
+  2026-12-19 22:33:15,1797712395,9.8,0.30,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7410,7410,HUNGRY
+  2026-12-19 22:33:20,1797712400,9.5,0.27,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7410,7410,HUNGRY
+  2026-12-19 22:33:25,1797712405,8.9,0.41,33.5,66.5,92.0,8.0,0.1,0.1,229,0,7409,7409,HUNGRY
+  2026-12-19 22:33:30,1797712410,10.0,0.38,33.4,66.6,92.0,8.0,0.0,0.0,229,0,7411,7411,HUNGRY
+  2026-12-19 22:33:35,1797712415,8.9,0.35,33.5,66.5,92.0,8.0,0.0,0.0,229,0,7411,7411,HUNGRY
+  2026-12-19 22:33:40,1797712420,9.3,0.32,33.5,66.5,92.0,8.0,0.0,0.0,229,0,7411,7411,HUNGRY
+  2026-12-19 22:33:45,1797712425,9.7,0.37,33.6,66.4,92.0,8.0,0.0,0.0,229,0,7411,7411,HUNGRY
+  2026-12-19 22:33:50,1797712430,9.1,0.34,33.5,66.5,92.0,8.0,0.0,0.0,229,0,7411,7411,HUNGRY
+  2026-12-19 22:33:55,1797712435,8.7,0.32,33.5,66.5,63.8,36.2,0.0,0.0,227,0,7401,7401,OK
+  ```
+
+- **What I learned / surprises:**
+  - `fallocate` reserved `7662609K` (about 7.3 GB) almost at once, so the mood changed within one sample instead of slowly.
+  - CPU stayed at `8.9-14.4%` while `HUNGRY`: a full disk does not make the machine look busy.
+
+## Experiment 3 - Memory (`Hungry`)
+
+- **Commands:**
+
+  ```bash
+  clear; whoami; hostname; ./collector/stress.sh mem 120
+  ```
+
+- **Start:** `2026-12-19 22:40:48` (epoch `1797712848`)  **Stop:** `22:42:49` (epoch `1797712969`)
+- **What Nilo did:** Free RAM fell from `70.0%` (`22:40:48`, `OK`) to `8.4%` (`22:40:53`), and the status became **`HUNGRY`** in that sample. All **24** samples from `22:40:53` to `22:42:48` were `HUNGRY` (`7.9-9.7%` free), then `OK` again at `22:42:53`. Alerts written to `data/alerts.log`:
+
+  ```text
+  2026-12-19 22:40:53|1797712853|WARN|senses|MEM|Only 8.4% RAM free (hungry line 10%)
+  2026-12-19 22:42:53|1797712973|INFO|senses|MEM|RAM free back to 72.5%
+  ```
+
+- **Screenshot:** `screenshots/m2-mem-1.png` (username + hostname visible)
+- **Matching history lines** (plus the row at the start and one after the stop):
+
+  ```csv
+  timestamp,epoch,cpu_pct,load1,mem_pct,mem_avail_pct,disk_used_pct,disk_free_pct,net_rx_kbs,net_tx_kbs,procs,zombies,open_fds,extra,status
+  2026-12-19 22:40:48,1797712848,15.2,1.00,30.0,70.0,63.8,36.2,0.0,0.0,214,0,7272,7272,OK
+  2026-12-19 22:40:53,1797712853,22.0,1.32,91.6,8.4,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:40:58,1797712858,12.2,1.22,91.7,8.3,63.8,36.2,0.0,0.0,213,0,7279,7279,HUNGRY
+  2026-12-19 22:41:03,1797712863,10.9,1.12,91.7,8.3,63.8,36.2,0.0,0.0,213,0,7279,7279,HUNGRY
+  2026-12-19 22:41:08,1797712868,12.7,1.27,91.7,8.3,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:41:13,1797712873,11.0,1.33,91.7,8.3,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:41:18,1797712878,9.1,1.22,91.7,8.3,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:41:23,1797712883,8.7,1.12,91.7,8.3,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:41:28,1797712888,9.8,1.11,91.8,8.2,63.8,36.2,0.0,0.0,214,0,7275,7275,HUNGRY
+  2026-12-19 22:41:33,1797712893,9.9,1.10,91.8,8.2,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:41:38,1797712898,13.0,1.02,91.8,8.2,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:41:43,1797712903,14.8,1.01,91.8,8.2,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:41:48,1797712908,12.1,1.17,91.8,8.2,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:41:53,1797712913,9.8,1.16,91.9,8.1,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:41:58,1797712918,9.4,1.07,91.9,8.1,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:03,1797712923,9.0,0.98,91.9,8.1,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:08,1797712928,9.3,0.98,92.0,8.0,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:13,1797712933,9.8,0.90,92.0,8.0,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:18,1797712938,9.1,0.83,92.0,8.0,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:23,1797712943,9.0,0.76,92.0,8.0,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:28,1797712948,9.8,0.86,92.1,7.9,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:33,1797712953,9.6,0.95,92.1,7.9,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:38,1797712958,10.1,0.88,92.0,8.0,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:43,1797712963,9.8,0.81,92.1,7.9,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:48,1797712968,10.8,0.74,90.3,9.7,63.8,36.2,0.0,0.0,213,0,7278,7278,HUNGRY
+  2026-12-19 22:42:53,1797712973,9.8,0.76,27.5,72.5,63.8,36.2,0.0,0.0,211,0,7263,7263,OK
+  ```
+
+- **What I learned / surprises:**
+  - `python3` held `2466 MB`, and CPU stayed at `8.7-22.0%` while `HUNGRY`: low memory and high CPU are separate problems.
+  - This was a repeat: I also ran `mem 120` at `22:34:12`, but took that screenshot too early, at `15.2%` free, while Nilo was still `Worried`.
+
+## Experiment 4 - Idle recovery (`Sleeping`)
 
 - **Commands:**
 
@@ -141,7 +247,7 @@ awk -F, -v a=1797615561 -v b=1797616340 'NR>1 && $2<1797615561 {n++; c+=$3; if(n
 
 - **What I learned:** Avg CPU over those 29 rows was **12.85%** (range `9.4%–15.8%`), sampling snapped back to its normal `5s` cadence (`6s` once), and `load1` decayed smoothly from **`1.99` → `0.49`**.
 
-## Experiment 3 - Dashboard overhead (open vs closed) *(Member 2 assigned; Memory not assigned to Member 2)*
+## Experiment 5 - Dashboard overhead (open vs closed)
 
 - **Commands:**
 
@@ -179,9 +285,9 @@ awk -F, -v a=1797615561 -v b=1797616340 'NR>1 && $2<1797615561 {n++; c+=$3; if(n
   - **Closed:** avg CPU **`0.96%`** (`0.6%–1.6%`), RAM `22.3%–22.4%`, `load1` fell `0.69 → 0.21`, `python3` `0.1%` / `0.6%`, `bash` `0.1%` / `0.0%`.
   - The **`~10.33%` total CPU** (`~425 MB` RAM, `11` processes, `~1,520` FDs) overhead comes almost entirely from Firefox rendering the animated dashboard — SysPet's backend (`collector` + `python3 -m http.server`) runs under **`1%` total CPU**. (`Xorg` stayed `7.8%` vs `7.9%` in `ps` because `ps` reports cumulative lifetime average CPU.)
 
-## Experiment 4 - Extra metric (open files) *(optional, recommended)*
+## Experiment 6 - Extra metric (open files) *(optional, recommended)*
 
-- Observed incidentally during Experiment 3: closing Firefox dropped `open_fds` from **`7257–7262`** down to **`5737–5741`** (~**1,520 open file descriptors** released), and CPU stress transiently pushed `open_fds` to **`7345`**. No dedicated FD-limit stress test was run.
+- Observed incidentally during Experiment 5: closing Firefox dropped `open_fds` from **`7257–7262`** down to **`5737–5741`** (~**1,520 open file descriptors** released), and CPU stress transiently pushed `open_fds` to **`7345`**. No dedicated FD-limit stress test was run.
 
 ## What the brain said during my experiments
 
