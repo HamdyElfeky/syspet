@@ -156,13 +156,13 @@ syspet/
 │   ├── stress-diary/          README.md (commands), TEMPLATE.md, memberN-*.md, screenshots/
 │   ├── bug-stories.md
 │   └── decisions.md
-├── DESIGN.md  README.md  AI_LOG.md  GIT_WORKFLOW.md  .gitignore
+├── DESIGN.md  README.md  AI_LOG.md  .gitignore
 ```
 
 ## Git
 
 One branch per part (`senses`, `face`, `brain`, `guard-dog`), merged into `main` only through pull requests
-reviewed by another member. Exact commands: [GIT_WORKFLOW.md](GIT_WORKFLOW.md).
+reviewed by another member.
 
 ## AI use
 
