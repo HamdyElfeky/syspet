@@ -3,9 +3,7 @@
 > Our five design choices (Section 4 of the project sheet). Written in Stage 1,
 > updated as we learned. `git log -p DESIGN.md` shows how they changed.
 >
-> **Every `__` blank must be filled with OUR OWN measured numbers from
-> `evidence/stress-diary/` before submission.** The defaults below are our
-> starting guesses, not measurements.
+> All numbers below come from our Kali VirtualBox runs in `evidence/stress-diary/` (`member2-hamdy.md`, `member4-mahmoud.md`, Amr's `b55de37` & `8a3efe4`).
 
 ## The creature: Nilo
 
@@ -62,12 +60,12 @@ All of them live in **`collector/thresholds.conf`** (one file, read by both the 
 
 | Mood | Rule | Idle on our VM | Under stress | Our line | Reason |
 |---|---|---|---|---|---|
-| Tired | `cpu_pct >= CPU_TIRED_PCT` | `__`% | `__`% (`stress.sh cpu`) | **70%** | idle is far below, a full `yes` per core goes far above; 70 leaves room for normal spikes such as opening Firefox (`__`%) |
-| Tired | `load1 >= 1.5 x CPUs` | `__` | `__` | **1.5 x nproc** | load > number of CPUs means processes are waiting |
-| Hungry | `disk_free_pct <= 10` | `__`% free | `__`% (`stress.sh disk`) | **10%** | below 10% Kali starts failing `apt upgrade` |
-| Hungry | `mem_avail_pct <= 10` | `__`% free | `__`% (`stress.sh mem`) | **10%** | below this our VM started to swap (`__`) |
-| Feverish | `open_fds >= 25000` | `__` handles | `__` (`stress.sh fds`) | **25000** | idle + Firefox stays around `__`; only a leak/attack opens thousands more |
-| Sleeping | CPU < 15% and net < 50 KB/s for 3 min | `__`% with the dashboard open | - | **15%** | the dashboard's own animations cost `__`% CPU in the VM - measure it with the page open and closed |
+| Tired | `cpu_pct >= CPU_TIRED_PCT` | `0.96%` closed / `11.29%` open (Hamdy); `0.4-3.5%` (Amr) | `96.24%` avg excl. first tick, peak `100.0%` (Hamdy `cpu 120`); peak `98.9%` (Mahmoud `cpu 60`) | **70%** | kept at 70% (confirmed by Amr & Mahmoud; Hamdy noted 80% as extra headroom): idle stays far below, `yes` per core goes far above, and 70 leaves room for brief spikes such as opening Firefox (`94.1%` per-core `ps %CPU` in `guard`, ~`23.5%` of 4 vCPUs; system settled to `1.2%`) |
+| Tired | `load1 >= 1.5 x CPUs` | `0.21-0.49` (`0.39` avg open; `0.02-0.06` long idle, Hamdy) | peak `9.05` on 4 vCPUs (`WARN` at `6.14`, Hamdy); peak `8.14` on 6 vCPUs (Mahmoud) | **1.5 x nproc** | load > number of CPUs means processes are waiting (`6.00` on 4 vCPUs, `9.00` on 6 vCPUs) |
+| Hungry | `disk_free_pct <= 10` | `36.3%` free (Hamdy, `9.5G / 28G`); `61.1%` free (Mahmoud, `27G / 47G`); `28G / 47G` free in `df -h /` (Amr, `~36.8%` in `b55de37`) | **`8.0%` free** (`92.0%` used, `HUNGRY`, Amr `stress.sh disk 60`) | **10%** | below 10% Kali starts failing `apt upgrade`; cleanly triggered `HUNGRY` during `disk 60` |
+| Hungry | `mem_avail_pct <= 10` | `66.95%` avg free open / `77.6-77.7%` closed (Hamdy); `~82-83%` free (`17-18%` used, Amr) | **`6.8-6.9%` free** (`93.1-93.2%` used, `HUNGRY`; `OK` at `82.3%` used, Amr `stress.sh mem 60`) | **10%** | keeps normal desktop use safely `OK` while catching real memory exhaustion (Hamdy idle swap stayed `0 / 1588 MB`; swap onset during `mem 60` was not logged) |
+| Feverish | `open_fds >= 25000` | `5737-5741` closed / `7257-7262` open (Hamdy); `5753-7469` (Amr); `7465-7536` (Mahmoud) | crossed **`25,000`** (`stress.sh fds 90`, Amr; screenshot `m1-fds-1.png` on `senses`) | **25000** | idle + Firefox stays around `7,257-7,536` handles; only a leak/attack opens thousands more |
+| Sleeping | CPU < 15% and net < 50 KB/s for 3 min | `11.29%` avg with the dashboard open (`7.7-13.6%`, Hamdy) | - | **15%** | the dashboard's own animations cost `~10.33%` CPU in the VM (`11.29%` open vs `0.96%` closed; `python3` stayed at `0.1%` in `ps`) |
 | Scared | any guard-dog event, held 120 s | - | - | **1 event** | one failed login is already suspicious on a single-user VM |
 | Worried | brain predicts a line will be crossed within 30 min | - | `stress.sh disk-trend` | - | see choice of the brain below |
 
@@ -81,9 +79,7 @@ line when it goes back), not every 5 seconds while it stays high.
 * **Baseline** = mean and standard deviation of the last 24 h: "what is normal for this VM".
 * **Forecast** = least-squares straight line over the last 10 minutes, projected 30 minutes ahead,
   **only if the line fits well (R² >= 0.6)**. Otherwise the brain uses the **10-minute moving average**.
-* Why: in our diary, disk and RAM change **smoothly** (a straight line fits, R² ≈ `__`), while CPU **jumps**
-  (R² ≈ `__`): a line through CPU noise predicted `__`% for CPU, which is nonsense. R² decides automatically
-  which method each metric deserves, and the reason sentence says which one was used.
+* Why: in Hamdy's post-recovery `data/brain.log` (`2026-12-18 19:56-19:58`), steady `Free disk` stayed flat (`R² = 0.00`, `average -> 36.30%`), while a one-time drop after closing Firefox made `Free RAM` (`R² = 0.66-0.73`) and `open_fds` (`R² = 0.67-0.75`) extrapolate to clamped extremes (`100.00%` free RAM and `0.00` open FDs). Meanwhile `CPU` varied with `R² = 0.53-0.60`: at `19:58:04`, fitting a straight line (`R² = 0.60`) predicted **`0.00%`** CPU, which is nonsense. R² decides automatically which method each metric deserves, and the reason sentence says which one was used. *(Abdelrahman's `member3-abdelrahman.md` on `main` still holds the blank template; his `disk-trend` R² reading should be appended once recorded.)*
 
 ---
 
@@ -120,7 +116,7 @@ line when it goes back), not every 5 seconds while it stays high.
   opening thousands of connections makes it climb. Like a fever, it is a sign that something inside
   is working abnormally, even if CPU looks fine.
 * **Readable without root**, always present in a VM, changes only when something really happens
-  (idle stays within `__` handles in our diary).
+  (idle stays within `5,737-5,741` closed / `7,257-7,262` open on Hamdy's VM, `5,753-7,469` on Amr's VM, and `7,465-7,536` on Mahmoud's VM).
 * **Stress test:** `./collector/stress.sh fds` opens enough `/dev/null` handles to pass the line.
 * Alternatives we kept switchable in `EXTRA_METRIC`: `zombies` (rarely non-zero, hard to show),
   `procs` (too noisy when compiling), `temp` (only on real hardware). On a member's laptop with a sensor
