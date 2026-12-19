@@ -1,20 +1,20 @@
-# Stress diary - Member N (`<name>`)
+# Stress diary - Member 1 (`Amr`)
 
-> Copy this file to `memberN-<name>.md` in YOUR branch. Fill it while you run the experiments,
+> Copy this file to `member1-amr.md` in YOUR branch. Fill it while you run the experiments,
 > not afterwards. Numbers and screenshots must come from your own machine.
 
 ## My machine
 
 | | |
 |---|---|
-| user@host (`whoami`@`hostname`) | |
-| OS (`cat /etc/os-release \| head -2`) | |
-| VM software / host OS | |
-| vCPUs (`nproc`) | |
-| RAM (`free -m`, total) | |
-| Disk (`df -h /`, size / free) | |
-| Idle open files (`cat /proc/sys/fs/file-nr`) | |
-| Date of the experiments | |
+| user@host (`whoami`@`hostname`) | `amr@kali` |
+| OS (`cat /etc/os-release \| head -2`) | Kali Linux |
+| VM software / host OS | Oracle VirtualBox / Windows |
+| vCPUs (`nproc`) | 14 |
+| RAM (`free -m`, total) | 7942 MB total (6974 MB available) |
+| Disk (`df -h /`, size / free) | 47G size / 28G free (baseline) |
+| Idle open files (`cat /proc/sys/fs/file-nr`) | 5753 |
+| Date of the experiments | 2026-12-19 |
 
 ## Baseline (10 idle minutes, dashboard open)
 
@@ -29,58 +29,3 @@
 How I got these numbers (command):
 ```bash
 awk -F, -v a=START -v b=END 'NR>1 && $2>=a && $2<=b {s+=$3; if($3>m)m=$3; n++} END {print "avg", s/n, "max", m}' data/history.csv
-```
-
----
-
-## Experiment 1 - CPU
-
-* **Commands:**
-  ```bash
-
-  ```
-* **Start:** `__:__:__` (epoch `__`)  **Stop:** `__:__:__` (epoch `__`)
-* **What Nilo did:** (mood before -> after, how many seconds until he changed, the alert line)
-* **Screenshot:** `screenshots/mN-cpu-1.png`  (username + hostname visible)
-* **Matching history lines:**
-  ```
-
-  ```
-* **What I learned / surprises:**
-
-## Experiment 2 - Disk
-
-* **Commands:**
-* **Start / Stop:**
-* **What Nilo did:**
-* **Screenshot:**
-* **Matching history lines:**
-* **What I learned:**
-
-## Experiment 3 - Memory
-
-* **Commands:**
-* **Start / Stop:**
-* **What Nilo did:**
-* **Screenshot:**
-* **Matching history lines:**
-* **What I learned:**
-
-## Experiment 4 - Extra metric (open files) *(optional, recommended)*
-
-* **Commands:**
-* **Start / Stop:**
-* **What Nilo did:**
-* **Screenshot:**
-* **Matching history lines:**
-
-## What the brain said during my experiments
-
-Paste the matching block from `data/brain.log` (did it say Worried before the real mood? was it right?):
-```
-
-```
-
-## My threshold suggestion
-
-"My VM idles at __% CPU and reached __% under stress, so I suggest the Tired line at __%."
