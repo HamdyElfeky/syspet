@@ -59,7 +59,7 @@ From data/guard.json (at 2026-12-18 20:08:59):
 
 *(Separate PR #4 review bug also fixed earlier: `guard/guard.sh` lines `173` and `236` used `[ ! -s "$baseline" ]` instead of `[ ! -f "$baseline" ]`, so a 0-byte `ports.baseline` silently saved the first opened port as the baseline instead of raising an `ALERT`. Fixed to `! -f` while keeping `! -s` on line `128` for the `journalctl` cursor, verified with `nc -l -p 4444` / `5555`, and merged into `face` via `38cd892`.)*
 
-**The fix (commit `<hash>`):** Documented post-merge without modifying `main` (recommended code fix: add `x-www-browser` to `KNOWN_PROCS` in `guard/guard.sh:46` and change `faces/scared.txt:7` to a trigger-neutral line such as `SAYS=Guard dog barked! Check the alert - was that you?`).
+**The fix (not applied in the code yet):** Documented post-merge without modifying `main` (recommended code fix: add `x-www-browser` to `KNOWN_PROCS` in `guard/guard.sh:46` and change `faces/scared.txt:7` to a trigger-neutral line such as `SAYS=Guard dog barked! Check the alert - was that you?`).
 
 **What we learned:**
 - Always verify `alerts.log` and `guard.json` before panicking over a scary UI message.
