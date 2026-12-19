@@ -56,13 +56,12 @@
 
 | Date | Decision | Options | Choice | Why |
 |---|---|---|---|---|
-| | Failed-login source | `/var/log/auth.log` · `journalctl` | journalctl (auth.log as fallback) | Kali has no rsyslog by default |
-| | Not counting a failure twice | `--since` time · cursor | `--cursor-file` | |
-| | Ports to watch | TCP · TCP + UDP | TCP (UDP switchable) | |
-| | Which processes are "known" | none · a whitelist | whitelist in `KNOWN_PROCS` | |
-| | Files to hash | `/etc/shadow` (needs root) · user-readable files | user-readable files | non-root |
-| | Running as root | allowed · refused | refused | least privilege |
-
+| 2026-12-18 | Failed-login source | `/var/log/auth.log` · `journalctl` | `journalctl` (auth.log as fallback) | Kali Linux does not have rsyslog enabled by default, so journalctl provides a reliable way to monitor authentication events. |
+| 2026-12-18 | Not counting a failure twice | `--since` time · cursor | `--cursor-file` | A cursor remembers the last processed journal entry, preventing the same failed login from triggering repeated alerts. |
+| 2026-12-18 | Ports to watch | TCP · TCP + UDP | TCP (UDP switchable) | TCP listening ports are useful for detecting unexpected services. Keeping UDP switchable allows additional monitoring when needed. |
+| 2026-12-18 | Which processes are "known" | none · a whitelist | whitelist in `KNOWN_PROCS` | A whitelist helps distinguish expected system processes from unknown processes and reduces unnecessary alerts. |
+| 2026-12-18 | Files to hash | `/etc/shadow` (needs root) · user-readable files | user-readable files | The guard should operate without root privileges, following the principle of least privilege. |
+| 2026-12-18 | Running as root | allowed · refused | refused | Running as a normal user reduces security risks and prevents unnecessary elevated privileges. |
 
 ### Step 18 — False Alarm Investigation
 

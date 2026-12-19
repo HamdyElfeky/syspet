@@ -39,7 +39,13 @@ so every member must be able to explain every line they commit.
 
 | # | Date | Tool | What I asked | What I kept | What I changed / learned |
 |---|---|---|---|---|---|
-| M4-1 | | | | | |
+| M4-1 | 2026-12-18 | ChatGPT | Asked for explanations of the guard dog's checks, including failed logins, listening ports, unknown processes and file monitoring. | Explanations of the monitoring mechanisms and how the guard dog detects suspicious activity. | Learned how each security check works and why the guard dog runs without root privileges. |
+| M4-2 | 2026-12-18 | ChatGPT | Asked how to run the SysPet project on Kali Linux and how to monitor the dashboard during the 10-minute baseline experiment. | Step-by-step terminal commands and instructions for collecting baseline system information. | Executed the commands on my own Kali Linux VM and recorded my machine's actual system information. |
+| M4-3 | 2026-12-18 | ChatGPT | Asked how to perform CPU, disk and memory stress experiments and interpret Nilo's mood changes and alerts. | Explanations of the stress commands, alert behavior and how to extract matching records from `data/history.csv`. | Ran the experiments on my own VM, observed Nilo's reactions and examined the actual history records. |
+| M4-4 | 2026-12-18 | ChatGPT | Asked how to investigate false alarms, failed root authentication, unexpected listening ports and file-change alerts. | Explanations of the terminal outputs and troubleshooting steps. | Learned to distinguish actual security events from possible false positives and why process and port monitoring require investigation. |
+| M4-5 | 2026-12-18 | ChatGPT | Asked for help documenting the stress diary, bug story, decision log and AI-use log. | Documentation structure and explanations of the decisions and experiments. | Used my own VM observations and actual experiment results rather than inventing measurements or screenshots. |
+
+
 
 ## Rules we follow
 
