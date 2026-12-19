@@ -33,21 +33,38 @@
 
 ## Story 2 - Member 2 (Hamdy)
 
-**The error (screenshot):**
+**The error (screenshot):** `screenshots/bug2.png`
 
+```text
+Popup: SysPet guard dog: PROC
+Unknown process 'x-www-browser' (pid 52649, user hamdy) is using 94.1% CPU
+Mood: Scared  \(O v O)/ !!
+Nilo says: "Wrong password! That was not you... was it?"
+
+From data/alerts.log:
+2026-12-18 19:35:05|1797615305|ALERT|guard|PROC|Unknown process 'x-www-browser' (pid 2154, user hamdy) is using 69.6% CPU
+2026-12-18 20:06:44|1797617204|ALERT|guard|PROC|Unknown process 'x-www-browser' (pid 52649, user hamdy) is using 94.1% CPU
+
+From data/guard.json (at 2026-12-18 20:08:59):
+"scared": false, "scared_hold_s": 120, "last_event_epoch": 1797617204
+{"name":"logins","status":"ok","detail":"no failed logins (journalctl)"}
 ```
 
-```
+**What we thought it was:** A real failed login attempt (because Nilo literally said `"Wrong password! That was not you... was it?"`) or a rogue process pinning the CPU at `94.1%` while the dashboard CPU tile showed only `1.2%`.
 
-**What we thought it was:**
+**What it really was:** Three things happening together (verified in `data/alerts.log`, `data/guard.json`, `guard/guard.sh`, and `faces/scared.txt`):
+1. **False positive in `guard/guard.sh:46` (`KNOWN_PROCS`):** The allowlist includes `firefox-esr` and `firefox`, but omits `x-www-browser` (the `ps comm` name Firefox uses on Kali Linux). Because `ps %CPU` is a lifetime average over process age (and calculated per single core out of `400%` on a 4-vCPU VM), launching Firefox briefly exceeded `HIGH_CPU_PCT=50` and fired a `PROC` alert while the later 5-second collector sample had already calmed down to `1.2%`.
+2. **Hardcoded mood message in `faces/scared.txt:7`:** The line `SAYS=Wrong password! That was not you... was it?` is displayed for *every* `Scared` state—even when the real trigger is `PROC` rather than `AUTH` (the guard card itself still showed `guard.scared_reason`).
+3. **Hold timer working as designed:** `scared` stayed active while inside `scared_hold_s: 120` (around 59s after `20:06:44` when the screenshot was taken) and cleared automatically to `false` by `20:08:59`.
 
-**What it really was:**
+*(Separate PR #4 review bug also fixed earlier: `guard/guard.sh` lines `173` and `236` used `[ ! -s "$baseline" ]` instead of `[ ! -f "$baseline" ]`, so a 0-byte `ports.baseline` silently saved the first opened port as the baseline instead of raising an `ALERT`. Fixed to `! -f` while keeping `! -s` on line `128` for the `journalctl` cursor, verified with `nc -l -p 4444` / `5555`, and merged into `face` via `38cd892`.)*
 
-**The fix (commit `<hash>`):**
+**The fix (commit `<hash>`):** Documented post-merge without modifying `main` (recommended code fix: add `x-www-browser` to `KNOWN_PROCS` in `guard/guard.sh:46` and change `faces/scared.txt:7` to a trigger-neutral line such as `SAYS=Guard dog barked! Check the alert - was that you?`).
 
 **What we learned:**
-
----
+- Always verify `alerts.log` and `guard.json` before panicking over a scary UI message.
+- On Linux, `ps %CPU` measures cumulative per-core CPU over process lifetime, so newly launched browsers spike high and differ from `collector`'s 5-second system-wide `/proc/stat` percentage.
+- Process allowlists need the distro's actual `ps comm` name (`x-www-browser` on Kali), and shared mood text in `faces/*.txt` should never assume only one cause when multiple triggers map to the same mood.
 
 ## Story 3 - Member 3 (Abdelrahman)
 
