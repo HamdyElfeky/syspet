@@ -1,1 +1,16 @@
-(>v<)~*
+﻿# SysPet mood face: FEVERISH  (system is under serious pressure)
+# Drawn by Member 3 (brain branch).
+AUTHOR=Abdelrahman
+FACE=(>v<)~*
+SAYS=Whoa! It's getting way too hot in here!
+SAYS=Everything is heating up! I need some ice!
+SAYS=My little penguin heart can't handle this much pressure!
+SAYS=Please give the system a break before I melt!
+---ART---
+      .---.     ~*
+     / > < \  ~*
+    |   v   |
+   /| \___/ |\
+  (_|=======|_)
+     \_____/
+     _/   \_
