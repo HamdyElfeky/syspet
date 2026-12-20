@@ -1,0 +1,16 @@
+﻿# SysPet mood face: WORRIED  (something looks suspicious or concerning)
+# Drawn by Member 3 (brain branch).
+AUTHOR=Abdelrahman
+FACE=(._v_.)?
+SAYS=Hmm... something doesn't feel right around here.
+SAYS=I'm watching the numbers, but I don't like what I'm seeing.
+SAYS=Is that disk usage going up? Should we be worried?
+SAYS=Maybe we should slow down and check what's happening.
+---ART---
+      .---.      ?
+     / . . \  ?
+    |   v   |
+   /|  ___  |\ 
+  (_|=======|_)
+     \_____/
+     _/   \_
