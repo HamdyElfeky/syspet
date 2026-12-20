@@ -31,9 +31,15 @@ so every member must be able to explain every line they commit.
 
 ## Member 3 (Abdelrahman) - brain
 
+## Member 3 (Abdelrahman) - brain
+
 | # | Date | Tool | What I asked | What I kept | What I changed / learned |
-|---|---|---|---|---|---|
-| M3-1 | | | | | |
+|---|---   |---   |---           |---           |---                       |
+| M3-1 | 2026-12-19 | ChatGPT | Asked for explanations of slope, intercept and R² in the brain's linear regression model, why a straight line can predict disk usage better than fluctuating CPU usage, and what happens when there are fewer than `MIN_SAMPLES` samples. | Kept the explanations of linear regression, prediction reliability and the minimum-sample requirement. | Learned how the brain uses historical readings to estimate future values and why an unreliable trend should not be trusted. |
+| M3-2 | 2026-12-20 | ChatGPT | Asked how to find the missing `worried.txt` and `feverish.txt` face files in the project and reference folders. | Kept the PowerShell commands for checking the folders and searching for the missing files. | Confirmed that the reference files were unavailable in my local folders, so I created new versions instead of copying files that did not exist. |
+| M3-3 | 2026-12-20 | ChatGPT | Asked for help creating `faces/worried.txt` and `faces/feverish.txt` using the same format as the existing SysPet mood files. | Kept the file structure, `AUTHOR`, `FACE`, `SAYS` entries and `---ART---` separator. | Created both files myself using PowerShell and used original descriptions and ASCII drawings rather than claiming they came from the reference files. |
+| M3-4 | 2026-12-20 | ChatGPT | Asked whether pushing my changes meant they were already included in `main`. | Kept the explanation of how Git pushes changes to the currently checked-out branch and how a Pull Request merges them into `main`. | Learned to check my current branch and Git status instead of assuming that `git push` updates `main`. |
+| M3-5 | 2026-12-20 | ChatGPT | Asked which Phase G experiment and documentation commands should run in Kali Linux and which should run in Windows PowerShell. | Kept the separation between Linux experiment commands, Windows documentation commands and the GitHub Pull Request workflow. | Learned to run the stress experiments on Kali and handle the documentation and branch updates from Windows. |
 
 ## Member 4 (Mahmoud) - guard dog
 
